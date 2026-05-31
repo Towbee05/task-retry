@@ -73,43 +73,29 @@ def filter_request_by_status(request, status: str | None=None):
     try:
         if status is None:
             reqs = Requests.objects.all()
-            return 200, [
-                RequestResponseSchema(
-                    id= req.id,
-                    url=req.url,
-                    method=req.method,
-                    body=req.body,
-                    max_retries=req.max_retries,
-                    backoff_ms=req.backoff_ms,
-                    status=req.status,
-                    attempt_count=req.attempt_count,
-                    next_retry_at= req.next_retry_at,
-                    last_error=req.last_error,
-                    result=req.result,
-                    created_at=req.created_at,
-                    updated_at=req.updated_at
-                ) for req in reqs
-            ]
+            return 200, [return_response(req) for req in reqs]
         reqs = Requests.objects.filter(status=status.upper())
-        return 200, [
-                RequestResponseSchema(
-                    id= req.id,
-                    url=req.url,
-                    method=req.method,
-                    body=req.body,
-                    max_retries=req.max_retries,
-                    backoff_ms=req.backoff_ms,
-                    status=req.status,
-                    attempt_count=req.attempt_count,
-                    next_retry_at= req.next_retry_at,
-                    last_error=req.last_error,
-                    result=req.result,
-                    created_at=req.created_at,
-                    updated_at=req.updated_at
-                ) for req in reqs
-            ]
+        
+        return 200, [return_response(req) for req in reqs]
     except Exception as e:
         return 500, Response(
             status="error",
             message="internal server error"
         )
+
+def return_response(req):
+    return RequestResponseSchema(
+        id= req.id,
+        url=req.url,
+        method=req.method,
+        body=req.body,
+        max_retries=req.max_retries,
+        backoff_ms=req.backoff_ms,
+        status=req.status,
+        attempt_count=req.attempt_count,
+        next_retry_at= req.next_retry_at,
+        last_error=req.last_error,
+        result=req.result,
+        created_at=req.created_at,
+        updated_at=req.updated_at
+    )
