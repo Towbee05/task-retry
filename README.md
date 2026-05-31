@@ -39,8 +39,11 @@ python manage.py test core.tests
 ```
 
 ## IMAGES
-1. ![Architectural diagram](./images/backoffs.png)
-2. ![Screenshot showing retried task](./images/retried%20requests.png)
+1. Architectural diagram
+![Architectural diagram](./images/backoffs.png)
+
+2. Screenshot showing retried task 
+![Screenshot showing retried task](./images/retried%20requests.png)
 
 ## CORE CONCEPT
 Exponential backoff with jitters is an efficient way to reprocess tasks reducing the workload on the server, and making sure multiple requests does not block or crash the server. Since the retry implementation works outside the server, when a request is made, it doesn't block the server or slow down the server in returning a response. Intensive tasks can be handled efficiently in this manner. Also, imagine a scenerio like Jumia black friday where multiple users may be sending payment requests all at the same time, exponential backoff with jitter can be very useful in handling all these payment requests by moving the load to a worker that process these requests at random time giving the server a moment of rest.
